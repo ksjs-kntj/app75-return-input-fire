@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>app75-return-input-fire</title>
+  <style>
+    body { font-family: sans-serif; text-align: center; margin-top: 50px; }
+    input, button { padding: 10px; font-size: 16px; margin-top: 10px; }
+    p { margin-top: 20px; font-size: 18px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h1>app75-return-input-fire</h1>
+  <p>入力値を「🔥◯◯🔥」に加工して return → ディスプレイに並べます（シンプル版）🔥</p>
+
+  <input id="textInput" type="text" placeholder="文字を入力してください" />
+  <button id="btn">加工して表示</button>
+  <p id="result">ここに表示されます</p>
+
+  <script>
+    // ==================================================
+    // app75-return-input-fire / script
+    // 目的：入力欄の値を材料にし、🔥で囲んで return → ディスプレイへ
+    // ==================================================
+
+    /*---- DOM参照 ---------------------------*/
+    const textInputEl = document.getElementById('textInput');
+    const btnEl = document.getElementById('btn');
+    const resultEl = document.getElementById('result');
+
+    /*---- 関数定義（レシピ登録） ---------------------------*/
+    // TODO: 受け取った材料を「🔥◯◯🔥」に加工して出荷する関数を作る
+    const recipeFunc = (recipeValue) => {
+      // 🔥を追加
+      const addEmojiValue = `🔥${recipeValue}🔥`;
+      // 出荷
+      return addEmojiValue;
+    };
+
+    /*---- メイン処理 ---------------------------*/
+    // TODO: 入力値を直接関数に渡し、戻り値をそのまま resultEl に表示する
+    // → 中間変数を最小限にする
+    const cookFunc = () => {
+      // El要素を受け取る
+      const inputTextValue = textInputEl.value;
+      // レシピに沿って調理🍳
+      const cookValue = recipeFunc(inputTextValue);
+      // 表示
+      resultEl.textContent = cookValue;
+    };
+
+    /*---- イベント登録 ---------------------------*/
+    // TODO: ボタンが押されたらメイン処理を実行する
+    btnEl.addEventListener('click', () => {
+      cookFunc();
+    });
+  </script>
+</body>
+</html>
